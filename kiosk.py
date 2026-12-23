@@ -31,11 +31,14 @@ while True:
     selected = None
     for munu in menus:
         if munu["id"] == choice:
-            sekected = menu["id"]
+            selected = menu["id"]
 
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
-
+    if len(menus) < selected:
+        print("없는 메뉴입니다. 다시 선택해주세요.")
+        continue
+        
     # TODO 5. 수량을 입력받으세요.
     #         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요.
@@ -43,6 +46,7 @@ while True:
 
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
+
 
     break  # TODO 1~6을 모두 완성한 뒤 이 줄을 지우세요. (무한 루프 방지용)
 
