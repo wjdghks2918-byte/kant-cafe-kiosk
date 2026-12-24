@@ -35,10 +35,12 @@ while True:
        
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
     selected = None
-    for munu in menus:
-        if munu["id"] == choice:
+    
+    for menu in menus:
+        if menu["id"] == choice:
             selected = menu
         
+
 
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
@@ -53,7 +55,7 @@ while True:
         print("수량은 1개 이상이어야 합니다.")
         continue
 
-    # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
+    # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.git
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
     cart.append({"name": selected["name"],"price": selected["price"],"count": count})
 
@@ -68,10 +70,15 @@ else:
     print("== 영수증 ==")
 
     for item in cart: #어떻게 목록을 만들고 합계를 해야하지.................
-        print ( f"{item["name"]} x {item["count"]} = {item["price"]}""원" ) # 아메리카노 x 2 = 6000원
-        total += item["price"]
+        print ( f"{item["name"]} x {item["count"]} = {item["price"] * item["count"]} ) 원" ) # 아메리카노 x 2 = 6000원
+        total += item["price"] * item["count"]
         
-    print(f"합계 {total}원") #왜 6500원 고정이지 케이크만 나오네
+    print(f"합계 {total}원") #왜 6500원 고정이지 케이크만 나오네 #출력 > 합계, 토탈
 
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
+
+    if total >= 10000:
+        print(f"할인: -{total * 0.1}")
+        total = total * 0.9
+    print (f"결제 금액: {total}원")
